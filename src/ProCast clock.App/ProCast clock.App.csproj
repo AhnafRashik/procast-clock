@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Windows Forms is enabled only for System.Windows.Forms.NotifyIcon (tray). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>ProCastClock.App</RootNamespace>
+    <AssemblyName>ProCast clock</AssemblyName>
+    <Product>ProCast clock</Product>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Icon of the .exe (Explorer, shortcuts, taskbar). -->
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- WinForms analyzer suggests moving DPI settings out of the manifest; WPF needs them there. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <TieredPGO>true</TieredPGO>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same icon for the title bar / Alt+Tab of the app's own windows. -->
+    <Resource Include="Assets/app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProCast clock.Core\ProCast clock.Core.csproj" />
+  </ItemGroup>
+
+</Project>

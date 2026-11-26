@@ -1,0 +1,48 @@
+name: Release
+
+# Push a tag like v1.0.0 (matching <Version> in the app's .csproj) to build the
+# self-contained zip and publish it as a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build release zip
+        id: build
+        shell: pwsh
+        run: ./release.ps1
+
+      - name: Check tag matches version
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $ver = '${{ steps.build.outputs.version }}'
+          if ($tag -ne "v$ver") { throw "Tag $tag does not match project version $ver. Update <Version> in src/ProCast clock.App/ProCast clock.App.csproj." }
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $zip = '${{ steps.build.outputs.zip }}'
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            # Tag was moved/re-pushed: replace the asset on the existing release.
+            gh release upload $tag $zip --clobber
+          } else {
+            gh release create $tag $zip --title "ProCast clock ${{ steps.build.outputs.version }}" --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
