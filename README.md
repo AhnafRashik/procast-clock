@@ -27,19 +27,26 @@ ProCast clock only watches and changes its own clocks. It never blocks, closes o
 - **Tray icon** that shows the running clock (green, amber or grey).
 - Daily rollover at 04:00 (configurable).
 
-## Download and install
+## Download
 
-1. Go to **[Releases](../../releases/latest)** and download `ProCast-clock-<version>-win-x64.zip`.
-2. Extract the whole zip to a folder.
-3. Double-click **`Install.cmd`**.
+<p align="center">
+  <a href="https://github.com/AhnafRashik/procast-clock/releases/latest/download/ProCast-clock-Setup.exe"><b>⬇️ Download ProCast clock (Setup.exe)</b></a>
+</p>
 
-That installs for your Windows user only (no admin needed) and adds Start menu and desktop shortcuts. It also adds an entry to **Settings > Apps**, which is where you uninstall it.
+1. Click the link above. It always gets the newest version.
+2. Run **`ProCast-clock-Setup.exe`**, then click **Next → Install**.
 
-- **No .NET needed.** The exe is self-contained.
-- **Portable use:** skip the installer and double-click `ProCast clock.exe` from any folder.
-- **"Windows protected your PC"?** The app is not code-signed, so SmartScreen warns about new downloads. Click **More info > Run anyway**.
+That's it. ProCast clock installs for your Windows user only (into `%LOCALAPPDATA%\Programs\ProCast clock`), with no admin rights, and adds Start menu and desktop shortcuts. Uninstall it from **Settings → Apps**.
 
-Requirements: Windows 10 or 11, 64-bit.
+| Other downloads | |
+| --- | --- |
+| [ProCast-clock-portable.exe](https://github.com/AhnafRashik/procast-clock/releases/latest/download/ProCast-clock-portable.exe) | The app itself. Run it from anywhere; nothing is installed. |
+| [ProCast-clock-win-x64.zip](https://github.com/AhnafRashik/procast-clock/releases/latest/download/ProCast-clock-win-x64.zip) | The portable app in a zip. |
+| [All releases](../../releases) | Older versions |
+
+- Requires Windows 10 or 11, 64-bit. **No .NET needed.**
+- **"Windows protected your PC"?** The app is not code-signed, so SmartScreen warns about new downloads. Click **More info → Run anyway**.
+- The green **Code** button and the "Source code" files are for developers. They don't contain the app.
 
 ## How to use
 
@@ -84,7 +91,7 @@ Everything is stored locally in `%APPDATA%\ProCast clock\`:
 | `logs\` | Daily text logs, kept 14 days |
 | `sounds\` | The generated sounds, written for reference |
 
-Uninstalling asks whether to delete this folder; by default it is kept.
+Uninstalling asks whether to delete this folder (default: keep it).
 
 <details>
 <summary><b>settings.json keys</b> (edit only while the app is closed)</summary>
@@ -115,17 +122,17 @@ dotnet test  "tests\ProCast clock.Core.Tests"
 | Script | Output |
 | --- | --- |
 | `publish.bat` | `dist\ProCast clock.exe`: small single-file exe for your own PC (needs the .NET 8 Desktop Runtime). Works even while the app is running. |
-| `release.ps1` | `release\ProCast-clock-<version>-win-x64.zip`: self-contained exe + installer, ready to share. |
+| `release.ps1` | `release\`: `ProCast-clock-Setup.exe` (needs [Inno Setup 6](https://jrsoftware.org/isdl.php)), `ProCast-clock-portable.exe` and `ProCast-clock-win-x64.zip`. All self-contained, ready to share. |
 
 Run `release.ps1` with `powershell -ExecutionPolicy Bypass -File release.ps1`.
 
-**Publishing a release on GitHub:** set `<Version>` in `src/ProCast clock.App/ProCast clock.App.csproj`, commit, then push a matching tag (`git tag v1.0.1 && git push origin v1.0.1`). The **Release** workflow builds the zip and attaches it to a new GitHub Release.
+**Publishing a release on GitHub:** set `<Version>` in `src/ProCast clock.App/ProCast clock.App.csproj`, commit, then push a matching tag (`git tag v1.0.1 && git push origin v1.0.1`). The **Release** workflow builds all three files and attaches them to a new GitHub Release.
 
 ```
 src/ProCast clock.Core/          net8.0, no Windows references: engine, persistence, sound synthesis, settings
 src/ProCast clock.App/           WPF app: windows, float bar, tray, hotkeys, OS events
 tests/ProCast clock.Core.Tests/  xUnit tests with a deterministic fake clock
-installer/                       Install.cmd / install.ps1 / uninstall.ps1 (per-user, no admin)
+installer/                       ProCastClock.iss: Inno Setup script for the per-user Setup.exe
 docs/                            DECISIONS.md (design choices), CHECKLIST.md (manual Windows checks)
 ```
 

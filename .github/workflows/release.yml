@@ -19,10 +19,14 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Build release zip
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build release files
         id: build
         shell: pwsh
-        run: ./release.ps1
+        run: ./release.ps1 -RequireSetup
 
       - name: Check tag matches version
         shell: pwsh
@@ -37,12 +41,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = '${{ github.ref_name }}'
-          $zip = '${{ steps.build.outputs.zip }}'
+          $dir = '${{ steps.build.outputs.dir }}'
+          $files = @("$dir/ProCast-clock-Setup.exe", "$dir/ProCast-clock-portable.exe", "$dir/ProCast-clock-win-x64.zip")
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) {
-            # Tag was moved/re-pushed: replace the asset on the existing release.
-            gh release upload $tag $zip --clobber
+            # Tag was moved/re-pushed: replace the files and notes on the existing release.
+            gh release upload $tag @files --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release edit $tag --notes-file "$dir/notes.md"
           } else {
-            gh release create $tag $zip --title "ProCast clock ${{ steps.build.outputs.version }}" --generate-notes
+            gh release create $tag @files --title "ProCast clock ${{ steps.build.outputs.version }}" --notes-file "$dir/notes.md"
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

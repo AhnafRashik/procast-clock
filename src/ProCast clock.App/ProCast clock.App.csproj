@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -12,7 +12,7 @@
     <RootNamespace>ProCastClock.App</RootNamespace>
     <AssemblyName>ProCast clock</AssemblyName>
     <Product>ProCast clock</Product>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Icon of the .exe (Explorer, shortcuts, taskbar). -->
     <ApplicationIcon>Assets/app.ico</ApplicationIcon>
